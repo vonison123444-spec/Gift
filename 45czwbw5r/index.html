@@ -91,11 +91,12 @@ button:focus-visible{outline:3px solid #1e7054;outline-offset:4px}
 </style>
 </head>
 <body>
+
+<audio id="bgMusic" loop preload="auto"
+       src="./running-to-vancouver-mp3-m4a-mp3.mp3"></audio>
+
 <div class="lights" id="lights"></div>
 <div class="snow" id="snow"></div>
-
-<audio id="bgMusic" loop preload="none"
-       src="./running-to-vancouver-mp3-m4a-mp3"></audio>
 
 <main class="wrap">
 <section class="panel" id="start">
@@ -189,7 +190,9 @@ function unwrap(){
 
     const music=document.getElementById('bgMusic');
     music.volume=1.0;
-    music.play().catch(()=>{});
+    music.play().catch(error=>{
+        console.log("Music playback failed:",error);
+    });
 
     start.classList.add('opening');
     document.getElementById('openBtn').disabled=true;
