@@ -206,7 +206,35 @@ document.getElementById('present').addEventListener('keydown',e=>{
 });
 
 document.getElementById('nextBtn').addEventListener('click',()=>show('invite'));
-document.getElementById('yesBtn').addEventListener('click',()=>show('answer'));
+
+// YES button — send an email notification through Formspree
+document.getElementById('yesBtn').addEventListener('click',()=>{
+    show('answer');
+
+    fetch('https://formspree.io/f/mdezpvll', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'Accept': 'application/json'
+        },
+        body: JSON.stringify({
+            answer: 'YES, LET’S GO! ♡',
+            invitation: 'Christmas Date Invitation',
+            submitted_at: new Date().toLocaleString('en-PH', {
+                timeZone: 'Asia/Manila'
+            })
+        })
+    })
+    .then(response=>{
+        if(!response.ok){
+            throw new Error('Notification failed');
+        }
+    })
+    .catch(error=>{
+        console.log('Notification error:',error);
+    });
+});
+
 document.getElementById('noBtn').addEventListener('click',()=>{
     document.querySelector('#invite p').textContent="That's completely okay. I just wanted to ask. I hope you have a lovely Christmas. ♡";
     document.getElementById('noBtn').textContent="THANK YOU ♡";
